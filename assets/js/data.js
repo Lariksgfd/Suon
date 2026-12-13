@@ -8,7 +8,7 @@
       id: 'gas',
       price: 450,
       volume: { ru: '0.75л', en: '0.75L', ua: '0.75л' },
-      image: './assets/img/product-gas.webp',
+      image: './assets/img/product-home-gas.webp',
       badgeKey: 'badge_exclusive',
       title: {
         ru: 'SUON Газированная Люкс',
@@ -61,7 +61,7 @@
       id: 'nogas',
       price: 400,
       volume: { ru: '0.75л', en: '0.75L', ua: '0.75л' },
-      image: './assets/img/product-nogas.webp',
+      image: './assets/img/product-home-nogas.webp',
       badgeKey: null,
       title: {
         ru: 'SUON Негазированная Классика',
@@ -114,7 +114,7 @@
       id: 'collection',
       price: 850,
       volume: { ru: '1л', en: '1L', ua: '1л' },
-      image: './assets/img/product-collection.webp',
+      image: './assets/img/product-gas.webp',
       badgeKey: null,
       title: {
         ru: 'SUON Коллекционная',
@@ -167,7 +167,7 @@
       id: 'elite',
       price: 650,
       volume: { ru: '0.75л', en: '0.75L', ua: '0.75л' },
-      image: './assets/img/product-elite.webp',
+      image: './assets/img/product-gas.webp',
       badgeKey: null,
       title: {
         ru: 'SUON Функциональная Элит',
@@ -220,7 +220,7 @@
       id: 'artesian',
       price: 350,
       volume: { ru: '0.75л', en: '0.75L', ua: '0.75л' },
-      image: './assets/img/product-artesian.webp',
+      image: './assets/img/product-home-nogas.webp',
       badgeKey: null,
       title: {
         ru: 'SUON Артезианская Премиум',
