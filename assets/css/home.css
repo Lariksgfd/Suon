@@ -537,12 +537,18 @@
   max-width: 62rem;
 }
 
-.product-img {
+.product-img-wrap {
+  position: relative;
   width: 100%;
   max-width: 62rem;
+}
+
+.product-img-wrap .product-img {
+  width: 100%;
   aspect-ratio: 1 / 1;
   height: auto;
   object-fit: cover;
+  display: block;
 }
 
 .btn-product {
@@ -1020,14 +1026,13 @@
   color: var(--color-muted);
 }
 
-/* Review appearance: visible by default; animates smoothly when .reveal-ready or .animate-in/.is-visible is applied */
+/* Review appearance: visible by default; snaps cleanly to hidden before animating top-down when .animate-in applies */
 .review-card .review-text,
 .review-card .review-name,
 .review-card .review-title,
 .review-card .review-quote {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-text,
@@ -1035,7 +1040,8 @@
 .review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-title,
 .review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-quote {
   opacity: 0;
-  transform: translateY(-1.5rem);
+  transform: translateY(-1.8rem);
+  transition: none;
 }
 
 .review-card.animate-in .review-text,
@@ -1048,44 +1054,45 @@
 .review-card.is-visible .review-quote {
   opacity: 1;
   transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Stagger delays for all 4 review cards */
+/* Stagger delays for all 4 review cards (left-to-right 1 -> 2 -> 3 -> 4) */
 .review-card:nth-child(1).animate-in .review-quote,
 .review-card:nth-child(1).is-visible .review-quote { transition-delay: 0s; }
 .review-card:nth-child(1).animate-in .review-text,
-.review-card:nth-child(1).is-visible .review-text { transition-delay: 0.12s; }
+.review-card:nth-child(1).is-visible .review-text { transition-delay: 0.08s; }
 .review-card:nth-child(1).animate-in .review-name,
-.review-card:nth-child(1).is-visible .review-name { transition-delay: 0.24s; }
+.review-card:nth-child(1).is-visible .review-name { transition-delay: 0.16s; }
 .review-card:nth-child(1).animate-in .review-title,
-.review-card:nth-child(1).is-visible .review-title { transition-delay: 0.32s; }
+.review-card:nth-child(1).is-visible .review-title { transition-delay: 0.22s; }
 
 .review-card:nth-child(2).animate-in .review-quote,
-.review-card:nth-child(2).is-visible .review-quote { transition-delay: 0.15s; }
+.review-card:nth-child(2).is-visible .review-quote { transition-delay: 0.18s; }
 .review-card:nth-child(2).animate-in .review-text,
-.review-card:nth-child(2).is-visible .review-text { transition-delay: 0.27s; }
+.review-card:nth-child(2).is-visible .review-text { transition-delay: 0.26s; }
 .review-card:nth-child(2).animate-in .review-name,
-.review-card:nth-child(2).is-visible .review-name { transition-delay: 0.39s; }
+.review-card:nth-child(2).is-visible .review-name { transition-delay: 0.34s; }
 .review-card:nth-child(2).animate-in .review-title,
-.review-card:nth-child(2).is-visible .review-title { transition-delay: 0.47s; }
+.review-card:nth-child(2).is-visible .review-title { transition-delay: 0.4s; }
 
 .review-card:nth-child(3).animate-in .review-quote,
-.review-card:nth-child(3).is-visible .review-quote { transition-delay: 0.3s; }
+.review-card:nth-child(3).is-visible .review-quote { transition-delay: 0.36s; }
 .review-card:nth-child(3).animate-in .review-text,
-.review-card:nth-child(3).is-visible .review-text { transition-delay: 0.42s; }
+.review-card:nth-child(3).is-visible .review-text { transition-delay: 0.44s; }
 .review-card:nth-child(3).animate-in .review-name,
-.review-card:nth-child(3).is-visible .review-name { transition-delay: 0.54s; }
+.review-card:nth-child(3).is-visible .review-name { transition-delay: 0.52s; }
 .review-card:nth-child(3).animate-in .review-title,
-.review-card:nth-child(3).is-visible .review-title { transition-delay: 0.62s; }
+.review-card:nth-child(3).is-visible .review-title { transition-delay: 0.58s; }
 
 .review-card:nth-child(4).animate-in .review-quote,
-.review-card:nth-child(4).is-visible .review-quote { transition-delay: 0.45s; }
+.review-card:nth-child(4).is-visible .review-quote { transition-delay: 0.54s; }
 .review-card:nth-child(4).animate-in .review-text,
-.review-card:nth-child(4).is-visible .review-text { transition-delay: 0.57s; }
+.review-card:nth-child(4).is-visible .review-text { transition-delay: 0.62s; }
 .review-card:nth-child(4).animate-in .review-name,
-.review-card:nth-child(4).is-visible .review-name { transition-delay: 0.69s; }
+.review-card:nth-child(4).is-visible .review-name { transition-delay: 0.7s; }
 .review-card:nth-child(4).animate-in .review-title,
-.review-card:nth-child(4).is-visible .review-title { transition-delay: 0.77s; }
+.review-card:nth-child(4).is-visible .review-title { transition-delay: 0.76s; }
 
 @media (prefers-reduced-motion: reduce) {
   .review-card .review-text,
@@ -1366,6 +1373,10 @@
 
   .product-col {
     max-width: 52rem;
+  }
+
+  .product-img-wrap {
+    max-width: 100%;
   }
 
   .science-stats {

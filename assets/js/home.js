@@ -89,22 +89,24 @@
 
     if (!('IntersectionObserver' in global)) {
       counters.forEach(function (el) {
-        animateCounter(el, 1200);
+        animateCounter(el, 1800);
       });
       return;
     }
+
+    var bottomMargin = global.innerHeight < 700 ? '0px 0px -10% 0px' : '0px 0px -20% 0px';
 
     var numObserver = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting && !entry.target.dataset.suonAnimated) {
             entry.target.dataset.suonAnimated = '1';
-            animateCounter(entry.target, 1200);
+            animateCounter(entry.target, 1800);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.45, rootMargin: bottomMargin }
     );
 
     counters.forEach(function (el) {
@@ -115,7 +117,10 @@
   /* --- Home Scroll Animations (Divider & All 4 Reviews) --- */
   function setupHomeAnimations() {
     var dividers = document.querySelectorAll('.product-divider-anim');
+    var reviewsContainer = document.querySelector('.reviews-cards');
     var reviews = document.querySelectorAll('.review-card');
+    var prefersReduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bottomMargin = global.innerHeight < 700 ? '0px 0px -10% 0px' : '0px 0px -20% 0px';
 
     if (!('IntersectionObserver' in global)) {
       dividers.forEach(function (el) {
@@ -137,7 +142,7 @@
             }
           });
         },
-        { threshold: 0.4 }
+        { threshold: 0.45, rootMargin: bottomMargin }
       );
 
       dividers.forEach(function (el) {
@@ -146,21 +151,33 @@
     }
 
     if (reviews.length > 0) {
-      var reviewsObserver = new IntersectionObserver(
-        function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('animate-in');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
+      if (!prefersReduced && reviewsContainer) {
+        reviews.forEach(function (card) {
+          card.classList.add('reveal-ready');
+        });
+        void reviewsContainer.offsetHeight;
 
-      reviews.forEach(function (card) {
-        reviewsObserver.observe(card);
-      });
+        var reviewsMargin = global.innerHeight < 700 ? '0px 0px -8% 0px' : '0px 0px -12% 0px';
+        var reviewsObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                reviews.forEach(function (card) {
+                  card.classList.add('animate-in');
+                });
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: reviewsMargin }
+        );
+
+        reviewsObserver.observe(reviewsContainer);
+      } else {
+        reviews.forEach(function (card) {
+          card.classList.add('animate-in');
+        });
+      }
     }
   }
 

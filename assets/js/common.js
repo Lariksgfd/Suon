@@ -174,6 +174,7 @@
     }
 
     if (corners.length > 0) {
+      var cornersMargin = global.innerHeight < 700 ? '0px 0px -10% 0px' : '0px 0px -18% 0px';
       var cornersObserver = new IntersectionObserver(
         function (entries, observer) {
           entries.forEach(function (entry) {
@@ -183,7 +184,7 @@
             }
           });
         },
-        { threshold: 0.3 }
+        { threshold: 0.35, rootMargin: cornersMargin }
       );
 
       corners.forEach(function (el) {
