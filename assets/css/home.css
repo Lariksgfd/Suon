@@ -1233,6 +1233,60 @@
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (min-width: 1025px) {
+  html:has(body.home-page) {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--header-height);
+  }
+
+  .hero {
+    height: calc(100vh - var(--header-height));
+    scroll-snap-align: start;
+  }
+
+  .about,
+  .benefits,
+  .origin,
+  .statistics,
+  .products,
+  .science,
+  .ecology,
+  .reviews,
+  .try-it {
+    height: auto;
+    min-height: calc(100vh - var(--header-height));
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    scroll-snap-align: center;
+  }
+
+  .about,
+  .benefits,
+  .products,
+  .ecology,
+  .reviews {
+    justify-content: center;
+  }
+
+  .about {
+    flex-direction: column;
+  }
+
+  .statistics {
+    justify-content: center;
+    padding-bottom: 36rem;
+  }
+
+  .ecology {
+    padding-bottom: 36rem;
+  }
+
+  .stats-top,
+  .ecology-top {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero {
     height: auto;

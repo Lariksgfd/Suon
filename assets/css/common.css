@@ -48,6 +48,11 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: var(--header-height);
+}
+
 body {
   font-family: 'Montserrat', sans-serif;
   color: var(--color-ink);
@@ -654,77 +659,6 @@ textarea {
 
 .cart-badge.is-bumping {
   animation: suonBadgeBump 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.suon-toast {
-  position: fixed;
-  right: 2.4rem;
-  bottom: 2.4rem;
-  z-index: 4500;
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-  padding: 1.4rem 1.8rem;
-  background-color: #0b192c;
-  color: #ffffff;
-  box-shadow: 0 12px 32px rgba(11, 25, 44, 0.24);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  opacity: 0;
-  transform: translateY(1.6rem);
-  pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.suon-toast.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.suon-toast-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.suon-toast-title {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.5rem;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.suon-toast-subtitle {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
-  font-size: 1.15rem;
-  line-height: 1.4rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.suon-toast-btn {
-  flex-shrink: 0;
-  padding: 0.7rem 1.2rem;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  color: #ffffff;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  font-size: 1.1rem;
-  line-height: 1.3rem;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.suon-toast-btn:hover {
-  background-color: #ffffff;
-  color: #0b192c;
-  border-color: #ffffff;
 }
 
 .icon-cart {
@@ -1793,13 +1727,6 @@ textarea.is-invalid {
     width: calc(100vw - 3.2rem);
     margin-top: 0;
     padding: 2.4rem;
-  }
-
-  .suon-toast {
-    left: 1.6rem;
-    right: 1.6rem;
-    bottom: 1.6rem;
-    justify-content: space-between;
   }
 
   .checkout-modal,

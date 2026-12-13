@@ -273,7 +273,6 @@
   gap: 2rem;
   flex: 1;
   min-width: 0;
-  max-width: 53.2rem;
   min-height: 18rem;
 }
 
@@ -332,15 +331,18 @@
 
 .cat-price-group {
   display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 1.6rem 2.4rem;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 2rem;
+  width: 100%;
 }
 
 .cat-price {
   display: flex;
   align-items: baseline;
   gap: 1.2rem;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .price-val {
@@ -358,13 +360,19 @@
 }
 
 .cat-mineral {
+  flex: 0 1 auto;
+  min-width: 0;
   font-family: 'Montserrat', sans-serif;
   font-weight: 600;
   font-size: 1.2rem;
+  line-height: 1.6rem;
   color: var(--color-accent-blue);
-  padding: 1.2rem 2rem;
+  padding: 1rem 1.6rem;
   background: var(--color-accent-soft);
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cat-actions,
@@ -423,7 +431,7 @@
 
 .cat-btn-cart-label {
   display: inline-block;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 .cat-btn-cart-label.is-fading {
@@ -445,9 +453,9 @@ img.cat-cart-icon {
 
 .cat-btn-cart.is-added,
 .cat-btn-cart.is-added:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg);
+  background-color: #1c2430;
+  border-color: #1c2430;
+  color: #ffffff;
 }
 
 .cat-btn-cart.is-added::before {
@@ -864,6 +872,13 @@ img.cat-cart-icon {
   gap: 2.4rem;
 }
 
+.pm-price-group .cat-mineral {
+  flex: 0 0 auto;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
 .pm-features-grid {
   display: flex;
   gap: 6rem;
@@ -926,6 +941,27 @@ img.cat-cart-icon {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1560px) {
+  .cat-item {
+    padding: 4.4rem 3.6rem;
+    gap: 3.2rem;
+  }
+
+  .cat-img-box {
+    width: 15rem;
+    height: 15rem;
+  }
+
+  .cat-btns {
+    gap: 1.6rem;
+  }
+
+  .cat-mineral {
+    font-size: 1.15rem;
+    padding: 0.9rem 1.4rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .catalog-controls {
     padding: 0 var(--gutter-tablet);
@@ -942,6 +978,17 @@ img.cat-cart-icon {
   .cat-item {
     padding: 3.6rem;
     gap: 3.6rem;
+  }
+
+  .cat-price-group {
+    flex-wrap: wrap;
+    gap: 1.2rem 2rem;
+  }
+
+  .cat-mineral {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 
   .prod-modal-content {
@@ -1051,6 +1098,17 @@ img.cat-cart-icon {
 
   .cat-item {
     padding: 3.2rem 2rem 2.4rem;
+  }
+
+  .cat-price-group {
+    flex-wrap: wrap;
+    gap: 0.8rem 1.6rem;
+  }
+
+  .cat-mineral {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 
   .cat-btns {

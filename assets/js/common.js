@@ -224,7 +224,13 @@
       if (typeof SUON.closeMobileDrawer === 'function') {
         SUON.closeMobileDrawer();
       }
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var header = document.querySelector('.header');
+      var headerH = header ? header.getBoundingClientRect().height : 0;
+      var availH = global.innerHeight - headerH;
+      var rect = target.getBoundingClientRect();
+      var centerOffset = rect.height < availH ? (availH - rect.height) / 2 : 0;
+      var targetY = Math.max(0, rect.top + global.scrollY - headerH - centerOffset);
+      global.scrollTo({ top: targetY, behavior: 'smooth' });
     });
   }
 
