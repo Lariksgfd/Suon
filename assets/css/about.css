@@ -1,0 +1,392 @@
+/* ==========================================================================
+   SUON - About Brand Page Stylesheet
+   Hero banner, Philosophy section, and Ecology section.
+   ========================================================================== */
+
+.about-page {
+  width: 100%;
+  background-color: var(--color-bg);
+}
+
+.about-page .breadcrumbs,
+.catalog-page .breadcrumbs {
+  margin-bottom: 4rem;
+}
+
+/* ==========================================================================
+   1. About Hero Banner
+   ========================================================================== */
+.about-hero-banner,
+.about-hero-image {
+  width: 100%;
+  margin-bottom: 12rem;
+  overflow: hidden;
+  background-color: var(--color-dark);
+}
+
+.about-hero-banner {
+  min-height: 36rem;
+  background: url('../img/banner-about.webp') center / cover no-repeat;
+}
+
+.about-hero-banner img,
+.about-hero-image img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   2. Philosophy Section
+   ========================================================================== */
+.philosophy {
+  display: flex;
+  flex-direction: column;
+  padding: 12rem var(--gutter-desktop);
+  gap: 12rem;
+  background-color: var(--color-bg);
+}
+
+.philosophy-header,
+.philosophy-block,
+.philosophy-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+  align-items: flex-start;
+}
+
+.philosophy-drop,
+.philosophy-badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.4rem 2.4rem;
+  min-width: 21.4rem;
+  height: 4.4rem;
+  background: var(--color-accent-soft);
+}
+
+.philosophy-drop img,
+.philosophy-badge img {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+}
+
+.philosophy-drop span,
+.philosophy-badge span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  text-transform: uppercase;
+  color: var(--color-accent-blue);
+  white-space: nowrap;
+}
+
+.philosophy-title,
+.philosophy h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  max-width: 52.4rem;
+}
+
+.philosophy-title--wide,
+.philosophy-grid .philosophy-title,
+.philosophy-grid h2 {
+  max-width: 86.8rem;
+}
+
+.philosophy-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 3.2rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  max-width: 86.8rem;
+}
+
+.philosophy-text,
+.philosophy p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  max-width: 100%;
+}
+
+.philosophy-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.8rem;
+}
+
+.philosophy-cta .btn-primary {
+  width: auto;
+  min-width: 23.4rem;
+  padding: 0.8rem 2.4rem;
+}
+
+.philosophy-cta .btn-outline {
+  width: auto;
+  min-width: 12.1rem;
+  padding: 0.4rem 2.4rem;
+  border: 0.12rem solid var(--color-ink);
+}
+
+/* ==========================================================================
+   3. Ecology Section (About Page)
+   ========================================================================== */
+.ecology {
+  position: relative;
+  height: 97.6rem;
+  background-color: var(--color-bg-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter-desktop);
+}
+
+.ecology-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4.8rem;
+  margin-top: 12rem;
+}
+
+.ecology-top h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.ecology-top p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  max-width: 58.8rem;
+  text-transform: uppercase;
+}
+
+.ecology-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3.2rem;
+  width: 100%;
+  margin-top: 13.7rem;
+}
+
+.ecology-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+  width: 35.4rem;
+  max-width: 100%;
+}
+
+.ecology-item-wide {
+  width: 37.7rem;
+  max-width: 100%;
+}
+
+.benefit-title {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.icon-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.icon-square div {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-ink);
+}
+
+.benefit-title h3 {
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.ecology-item p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted-soft);
+  text-transform: uppercase;
+}
+
+.stat-line {
+  width: 0.1rem;
+  height: 6.8rem;
+  flex-shrink: 0;
+  background-color: var(--color-border);
+}
+
+.ecology-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30rem;
+  background-image: url('../img/banner-ecology.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.about-spacer {
+  height: 12rem;
+  background-color: var(--color-bg);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .about-hero-banner,
+  .about-hero-image {
+    margin-bottom: 6.4rem;
+  }
+
+  .about-hero-banner {
+    min-height: 26rem;
+  }
+
+  .philosophy {
+    padding: 6.4rem var(--gutter-tablet);
+    gap: 6.4rem;
+  }
+
+  .philosophy-header,
+  .philosophy-block,
+  .philosophy-grid {
+    gap: 3.2rem;
+  }
+
+  .ecology {
+    height: auto;
+    padding: 8rem var(--gutter-tablet) 0;
+  }
+
+  .ecology-top {
+    margin-top: 0;
+    gap: 3.2rem;
+  }
+
+  .ecology-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 6.4rem;
+    gap: 3.6rem;
+  }
+
+  .ecology-grid .stat-line {
+    width: 100%;
+    height: 0.1rem;
+  }
+
+  .ecology-item,
+  .ecology-item-wide {
+    width: 100%;
+  }
+
+  .ecology-banner {
+    position: static;
+    width: calc(100% + 6.4rem);
+    margin: 6.4rem -3.2rem 0;
+    height: 22rem;
+  }
+
+  .about-spacer {
+    height: 6.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page .breadcrumbs,
+  .catalog-page .breadcrumbs {
+    margin-bottom: 2rem;
+  }
+
+  .about-hero-banner,
+  .about-hero-image {
+    margin-bottom: 4.8rem;
+  }
+
+  .about-hero-banner {
+    min-height: 20rem;
+  }
+
+  .philosophy {
+    padding: 4.8rem var(--gutter-mobile);
+    gap: 4.8rem;
+  }
+
+  .philosophy-title,
+  .philosophy h2,
+  .ecology-top h2 {
+    font-size: 2.4rem;
+    line-height: 3rem;
+  }
+
+  .philosophy-subtitle {
+    font-size: 1.8rem;
+    line-height: 2.4rem;
+  }
+
+  .philosophy-cta {
+    width: 100%;
+    gap: 1.6rem;
+  }
+
+  .philosophy-cta .btn-primary,
+  .philosophy-cta .btn-outline {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ecology {
+    padding: 6.4rem var(--gutter-mobile) 0;
+  }
+
+  .ecology-banner {
+    width: calc(100% + 3.2rem);
+    margin: 4.8rem -1.6rem 0;
+    height: 18rem;
+  }
+
+  .about-spacer {
+    height: 4.8rem;
+  }
+}

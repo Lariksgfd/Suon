@@ -1,0 +1,1542 @@
+/* ==========================================================================
+   SUON - Home Page Stylesheet
+   Hero, About, Benefits, Origin, Statistics, Products,
+   Science, Ecology, Reviews, Try-It.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 8rem);
+  min-height: 60rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-dark);
+}
+
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero-video.is-ready {
+  opacity: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-overlay);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-btn,
+.hero-cta,
+.hero-side-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17.4rem;
+  height: 4.4rem;
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 0.12rem solid var(--color-bg);
+  color: var(--color-bg);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-btn::before,
+.hero-cta::before,
+.hero-side-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  background-color: var(--color-bg);
+  z-index: -1;
+  transition: width 0.4s ease;
+}
+
+.hero-btn:hover,
+.hero-cta:hover,
+.hero-side-btn:hover {
+  color: var(--color-ink);
+}
+
+.hero-btn:hover::before,
+.hero-cta:hover::before,
+.hero-side-btn:hover::before {
+  width: 100%;
+}
+
+.hero-line {
+  display: block;
+  width: 15.7rem;
+}
+
+.left-line {
+  margin-left: 4.4rem;
+  margin-right: 3.9rem;
+}
+
+.right-line {
+  margin-left: 3.9rem;
+  margin-right: 4.4rem;
+  transform: scaleX(-1);
+}
+
+.hero-logo {
+  display: block;
+  width: 23rem;
+  max-width: 48vw;
+  height: auto;
+}
+
+.scroll-down-btn {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.3rem;
+  height: 3.1rem;
+  background: var(--color-bg);
+  box-shadow: 0 0.1rem 0.8rem rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.2s ease;
+}
+
+.scroll-down-btn:hover {
+  transform: translateX(-50%) translateY(calc(50% + 0.5rem));
+  box-shadow: 0 0.3rem 1.2rem rgba(0, 0, 0, 0.15);
+}
+
+.scroll-down-btn:active {
+  transform: translateX(-50%) translateY(calc(50% + 0.2rem));
+  background-color: #f5f5f5;
+  transition: transform 0.1s ease;
+}
+
+.scroll-down-btn img {
+  width: 1.3rem;
+  height: 0.8rem;
+}
+
+/* ==========================================================================
+   2. About
+   ========================================================================== */
+.about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  padding: 0 var(--gutter-desktop);
+  height: 84rem;
+  background-color: var(--color-bg);
+}
+
+.about-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  width: 100%;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4.5rem;
+  max-width: 61.3rem;
+}
+
+.about-content h2 {
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.about-content p {
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--color-muted-soft);
+}
+
+.about-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.8rem;
+}
+
+.about-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 52rem;
+}
+
+/* ==========================================================================
+   3. Benefits
+   ========================================================================== */
+.benefits {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 var(--gutter-desktop);
+  height: 82.5rem;
+  background-color: var(--color-bg-alt);
+}
+
+.benefits-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4.8rem;
+}
+
+.benefits-top h2 {
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.benefits-top p {
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  max-width: 70rem;
+  text-transform: uppercase;
+}
+
+.benefits-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  margin-top: 12rem;
+}
+
+.benefits-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  width: 61rem;
+  max-width: 100%;
+}
+
+.benefits-line {
+  width: 0.1rem;
+  height: 25.2rem;
+  flex-shrink: 0;
+  background-color: var(--color-border);
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+}
+
+.benefit-title {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.icon-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.icon-square div {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-ink);
+}
+
+.benefit-title h3 {
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.benefit-item p {
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. Origin
+   ========================================================================== */
+.origin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  padding: 0 var(--gutter-desktop);
+  height: 84rem;
+  background-color: var(--color-bg);
+}
+
+.origin-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 52rem;
+}
+
+.origin-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4.8rem;
+  max-width: 61.3rem;
+}
+
+.origin-content h2 {
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.origin-content p {
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted-soft);
+  text-transform: uppercase;
+}
+
+.origin-actions {
+  display: flex;
+  align-items: center;
+  gap: 2.8rem;
+}
+
+.btn-origin {
+  min-width: 19.4rem;
+}
+
+.btn-origin img {
+  width: 1.2rem;
+  height: 2.4rem;
+}
+
+/* ==========================================================================
+   5. Statistics
+   ========================================================================== */
+.statistics {
+  position: relative;
+  height: 96.4rem;
+  background-color: var(--color-bg-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter-desktop);
+}
+
+.stats-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4.8rem;
+  margin-top: 12rem;
+}
+
+.stats-top h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.stats-top p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+.stats-grid,
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3.2rem;
+  width: 100%;
+  margin-top: 12rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+}
+
+.stat-value {
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 5.2rem;
+  line-height: 6.3rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.stat-label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+.stat-line {
+  width: 0.1rem;
+  height: 6.8rem;
+  flex-shrink: 0;
+  background-color: var(--color-border);
+}
+
+.stats-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30rem;
+  background-image: url('../img/banner-origin.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+/* ==========================================================================
+   6. Products
+   ========================================================================== */
+.products {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 var(--gutter-desktop);
+  height: 124.1rem;
+  background-color: var(--color-bg);
+}
+
+.products-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4.8rem;
+}
+
+.products-top h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.products-top p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  max-width: 58rem;
+  text-transform: uppercase;
+}
+
+.products-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  margin-top: 8.2rem;
+}
+
+.product-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.2rem;
+  width: 100%;
+  max-width: 62rem;
+}
+
+.product-img {
+  width: 100%;
+  max-width: 62rem;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+}
+
+.btn-product {
+  width: 100%;
+}
+
+.btn-product img {
+  width: 1.2rem;
+  height: 2.4rem;
+}
+
+.icon-invert {
+  filter: invert(1);
+}
+
+.product-divider-anim {
+  position: relative;
+  width: 11rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.product-divider-anim .div-line {
+  position: absolute;
+  width: 10rem;
+  height: 0.1rem;
+  background-color: var(--color-border);
+}
+
+.product-divider-anim .div-dot {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-ink);
+  transition: left 1.5s cubic-bezier(0.16, 1, 0.3, 1), right 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-divider-anim .div-dot-left {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.product-divider-anim .div-dot-right {
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.product-divider-anim.animated .div-dot-left {
+  left: 0;
+  transform: translateX(0);
+}
+
+.product-divider-anim.animated .div-dot-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   7. Science & Technology
+   ========================================================================== */
+.science {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  padding: 0 var(--gutter-desktop);
+  height: 74.1rem;
+  background-color: var(--color-bg);
+}
+
+.science-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  width: 100%;
+}
+
+.science-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4.8rem;
+  width: 67.6rem;
+  max-width: 100%;
+}
+
+.science-content h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.science-content p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted-soft);
+  text-transform: uppercase;
+}
+
+.certs-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4.8rem;
+}
+
+.cert-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2rem 2.4rem;
+  border: 0.2rem solid var(--color-border);
+  width: max-content;
+  max-width: 100%;
+}
+
+.cert-box-wide {
+  width: max-content;
+}
+
+.cert-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.cert-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted-soft);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-science {
+  min-width: 23.9rem;
+}
+
+.btn-science img {
+  width: 1.2rem;
+  height: 2.4rem;
+}
+
+.science-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+  width: 42.7rem;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.science-stats-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.stats-big {
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 5.2rem;
+  line-height: 6.3rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.stats-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted-soft);
+  text-transform: uppercase;
+}
+
+.blue-box-wrapper {
+  position: relative;
+  width: 42.7rem;
+  max-width: 100%;
+  height: 30rem;
+}
+
+.blue-box {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 2.4rem;
+  padding: 4.8rem 5.2rem 4.8rem 4.8rem;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent-soft);
+}
+
+.blue-box-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+}
+
+.blue-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.blue-val {
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+}
+
+.blue-lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.blue-box-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   8. Ecology
+   ========================================================================== */
+.ecology {
+  position: relative;
+  height: 97.6rem;
+  background-color: var(--color-bg-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter-desktop);
+}
+
+.ecology-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4.8rem;
+  margin-top: 12rem;
+}
+
+.ecology-top h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.ecology-top p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  max-width: 58.8rem;
+  text-transform: uppercase;
+}
+
+.ecology-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3.2rem;
+  width: 100%;
+  margin-top: 13.7rem;
+}
+
+.ecology-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+  width: 35.4rem;
+  max-width: 100%;
+}
+
+.ecology-item-wide {
+  width: 37.7rem;
+  max-width: 100%;
+}
+
+.ecology-item p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted-soft);
+  text-transform: uppercase;
+}
+
+.ecology-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30rem;
+  background-image: url('../img/banner-ecology.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+/* ==========================================================================
+   9. Reviews
+   ========================================================================== */
+.reviews {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-bg-alt);
+  height: 75.9rem;
+  padding: 0 var(--gutter-desktop);
+}
+
+.reviews-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rem;
+  width: 100%;
+}
+
+.reviews-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  min-width: 14.3rem;
+  padding: 0 2.4rem;
+  height: 4.4rem;
+  background-color: var(--color-accent-soft);
+}
+
+.reviews-badge img {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.reviews-badge span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+}
+
+.reviews-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4.8rem;
+}
+
+.reviews-header h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.reviews-header p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+.reviews-cards {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  gap: 8rem;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 27rem;
+  min-height: 20.1rem;
+}
+
+.review-quote {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  background-color: var(--color-accent-soft);
+}
+
+.review-quote img {
+  width: 1.9rem;
+  height: 1.4rem;
+}
+
+.review-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+}
+
+.review-divider {
+  width: 100%;
+  height: 0.1rem;
+  background-color: var(--color-border);
+}
+
+.review-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.review-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-ink);
+}
+
+.review-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.3rem;
+  color: var(--color-muted);
+}
+
+/* Review appearance: visible by default; animates smoothly when .reveal-ready or .animate-in/.is-visible is applied */
+.review-card .review-text,
+.review-card .review-name,
+.review-card .review-title,
+.review-card .review-quote {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-text,
+.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-name,
+.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-title,
+.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-quote {
+  opacity: 0;
+  transform: translateY(-1.5rem);
+}
+
+.review-card.animate-in .review-text,
+.review-card.animate-in .review-name,
+.review-card.animate-in .review-title,
+.review-card.animate-in .review-quote,
+.review-card.is-visible .review-text,
+.review-card.is-visible .review-name,
+.review-card.is-visible .review-title,
+.review-card.is-visible .review-quote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for all 4 review cards */
+.review-card:nth-child(1).animate-in .review-quote,
+.review-card:nth-child(1).is-visible .review-quote { transition-delay: 0s; }
+.review-card:nth-child(1).animate-in .review-text,
+.review-card:nth-child(1).is-visible .review-text { transition-delay: 0.12s; }
+.review-card:nth-child(1).animate-in .review-name,
+.review-card:nth-child(1).is-visible .review-name { transition-delay: 0.24s; }
+.review-card:nth-child(1).animate-in .review-title,
+.review-card:nth-child(1).is-visible .review-title { transition-delay: 0.32s; }
+
+.review-card:nth-child(2).animate-in .review-quote,
+.review-card:nth-child(2).is-visible .review-quote { transition-delay: 0.15s; }
+.review-card:nth-child(2).animate-in .review-text,
+.review-card:nth-child(2).is-visible .review-text { transition-delay: 0.27s; }
+.review-card:nth-child(2).animate-in .review-name,
+.review-card:nth-child(2).is-visible .review-name { transition-delay: 0.39s; }
+.review-card:nth-child(2).animate-in .review-title,
+.review-card:nth-child(2).is-visible .review-title { transition-delay: 0.47s; }
+
+.review-card:nth-child(3).animate-in .review-quote,
+.review-card:nth-child(3).is-visible .review-quote { transition-delay: 0.3s; }
+.review-card:nth-child(3).animate-in .review-text,
+.review-card:nth-child(3).is-visible .review-text { transition-delay: 0.42s; }
+.review-card:nth-child(3).animate-in .review-name,
+.review-card:nth-child(3).is-visible .review-name { transition-delay: 0.54s; }
+.review-card:nth-child(3).animate-in .review-title,
+.review-card:nth-child(3).is-visible .review-title { transition-delay: 0.62s; }
+
+.review-card:nth-child(4).animate-in .review-quote,
+.review-card:nth-child(4).is-visible .review-quote { transition-delay: 0.45s; }
+.review-card:nth-child(4).animate-in .review-text,
+.review-card:nth-child(4).is-visible .review-text { transition-delay: 0.57s; }
+.review-card:nth-child(4).animate-in .review-name,
+.review-card:nth-child(4).is-visible .review-name { transition-delay: 0.69s; }
+.review-card:nth-child(4).animate-in .review-title,
+.review-card:nth-child(4).is-visible .review-title { transition-delay: 0.77s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .review-card .review-text,
+  .review-card .review-name,
+  .review-card .review-title,
+  .review-card .review-quote {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   10. Try It
+   ========================================================================== */
+.try-it {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  padding: 0 var(--gutter-desktop);
+  height: 84rem;
+  background-color: var(--color-bg);
+}
+
+.try-it-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4.8rem;
+  max-width: 51.8rem;
+}
+
+.badge-try {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0 2.4rem;
+  min-width: 17.5rem;
+  height: 4.4rem;
+  background-color: var(--color-accent-soft);
+}
+
+.badge-try img {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.badge-try span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+}
+
+.try-it-content h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.try-it-content p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+.try-it-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.8rem;
+}
+
+.try-it-actions .btn-primary {
+  width: max-content;
+  min-width: 23.4rem;
+  border: 0.12rem solid var(--color-ink);
+  padding: 0.8rem 2.4rem;
+}
+
+.try-it-actions .btn-primary img {
+  width: 1.2rem;
+  height: 2.4rem;
+}
+
+.try-it-actions .btn-outline {
+  min-width: 18.1rem;
+  padding: 0.4rem 2.4rem;
+  border: 0.12rem solid var(--color-ink);
+}
+
+.try-it-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 52rem;
+  height: 60rem;
+}
+
+.try-it-image .video-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.try-it-vid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 50%;
+  transform: scale(1.05);
+}
+
+.try-it-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(4, 21, 42, 0) -31.42%, rgba(4, 21, 42, 0.9) 77.75%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.try-it-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 17.2rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero {
+    height: auto;
+    min-height: 54rem;
+    padding: 8rem var(--gutter-tablet);
+  }
+
+  .hero-line {
+    width: 8rem;
+  }
+
+  .left-line {
+    margin-left: 2.4rem;
+    margin-right: 2.4rem;
+  }
+
+  .right-line {
+    margin-left: 2.4rem;
+    margin-right: 2.4rem;
+  }
+
+  .about,
+  .origin,
+  .try-it {
+    height: auto;
+    min-height: 0;
+    padding: 8rem var(--gutter-tablet);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4.8rem;
+  }
+
+  .about-container,
+  .science-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4.8rem;
+  }
+
+  .origin {
+    flex-direction: column-reverse;
+  }
+
+  .about-content,
+  .origin-content,
+  .try-it-content,
+  .science-content {
+    max-width: 100%;
+    width: 100%;
+    gap: 3.2rem;
+  }
+
+  .about-image,
+  .origin-image,
+  .try-it-image {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+
+  .try-it-image {
+    height: auto;
+    aspect-ratio: 52 / 60;
+  }
+
+  .benefits,
+  .products,
+  .science,
+  .reviews {
+    height: auto;
+    min-height: 0;
+    padding: 8rem var(--gutter-tablet);
+  }
+
+  .benefits-grid {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 6.4rem;
+    gap: 4.8rem;
+  }
+
+  .benefits-col {
+    width: 100%;
+    gap: 4.8rem;
+  }
+
+  .benefits-line {
+    width: 100%;
+    height: 0.1rem;
+  }
+
+  .statistics,
+  .ecology {
+    height: auto;
+    min-height: 0;
+    padding: 8rem var(--gutter-tablet) 0;
+  }
+
+  .stats-top,
+  .ecology-top {
+    margin-top: 0;
+    gap: 3.2rem;
+  }
+
+  .stats-grid,
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 3.2rem;
+    margin-top: 6.4rem;
+  }
+
+  .stats-grid .stat-line,
+  .stats-row .stat-line {
+    display: none;
+  }
+
+  .stats-banner,
+  .ecology-banner {
+    position: static;
+    width: calc(100% + 6.4rem);
+    margin: 6.4rem -3.2rem 0;
+    height: 22rem;
+  }
+
+  .products-grid {
+    flex-direction: column;
+    margin-top: 5.6rem;
+    gap: 4.8rem;
+  }
+
+  .product-col {
+    max-width: 52rem;
+  }
+
+  .science-stats {
+    width: 100%;
+    gap: 3.2rem;
+  }
+
+  .blue-box-wrapper {
+    width: 100%;
+    max-width: 48rem;
+    height: auto;
+  }
+
+  .blue-box {
+    height: auto;
+    padding: 3.6rem;
+  }
+
+  .ecology-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 6.4rem;
+    gap: 3.6rem;
+  }
+
+  .ecology-grid .stat-line {
+    width: 100%;
+    height: 0.1rem;
+  }
+
+  .ecology-item,
+  .ecology-item-wide {
+    width: 100%;
+  }
+
+  .reviews-container {
+    gap: 6.4rem;
+  }
+
+  .reviews-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 3.2rem;
+  }
+
+  .review-card {
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 48rem;
+    padding: 6.4rem var(--gutter-mobile);
+  }
+
+  .hero-content {
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .hero-line {
+    display: none;
+  }
+
+  .hero-logo {
+    order: -1;
+    width: min(22rem, 56vw);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-btn,
+  .hero-cta,
+  .hero-side-btn {
+    width: min(26rem, 100%);
+  }
+
+  .about,
+  .origin,
+  .try-it,
+  .benefits,
+  .products,
+  .science,
+  .reviews {
+    padding: 6.4rem var(--gutter-mobile);
+  }
+
+  .statistics,
+  .ecology {
+    padding: 6.4rem var(--gutter-mobile) 0;
+  }
+
+  .stats-banner,
+  .ecology-banner {
+    width: calc(100% + 3.2rem);
+    margin: 4.8rem -1.6rem 0;
+    height: 18rem;
+  }
+
+  .about-content h2,
+  .benefits-top h2,
+  .origin-content h2,
+  .stats-top h2,
+  .products-top h2,
+  .science-content h2,
+  .ecology-top h2,
+  .reviews-header h2,
+  .try-it-content h2 {
+    font-size: 2.4rem;
+    line-height: 3rem;
+  }
+
+  .stat-value,
+  .stats-big {
+    font-size: 3.6rem;
+    line-height: 4.4rem;
+  }
+
+  .certs-row {
+    gap: 2rem;
+  }
+
+  .cert-box,
+  .cert-box-wide {
+    width: 100%;
+  }
+
+  .cert-desc {
+    white-space: normal;
+  }
+
+  .blue-box {
+    flex-direction: column;
+    padding: 2.8rem 2.4rem;
+    gap: 2.8rem;
+  }
+
+  .blue-box-col {
+    gap: 2.8rem;
+  }
+
+  .blue-lbl {
+    white-space: normal;
+  }
+
+  .reviews-cards {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+  }
+
+  .stats-grid,
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+  }
+
+  .about-actions,
+  .try-it-actions {
+    width: 100%;
+    gap: 1.6rem;
+  }
+
+  .about-actions .btn-primary,
+  .about-actions .btn-outline,
+  .try-it-actions .btn-primary,
+  .try-it-actions .btn-outline,
+  .btn-origin,
+  .btn-science {
+    width: 100%;
+    min-width: 0;
+  }
+}

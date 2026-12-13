@@ -1,0 +1,1091 @@
+/* ==========================================================================
+   SUON - Catalog Page Stylesheet
+   Hero, search/sort controls, product list cards, club promo,
+   #clubModal and #productModal.
+   ========================================================================== */
+
+.catalog-page {
+  width: 100%;
+  background-color: var(--color-bg);
+}
+
+/* ==========================================================================
+   1. Catalog Hero
+   ========================================================================== */
+.catalog-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.8rem;
+  margin: 4.3rem auto 0;
+  padding: 0 var(--gutter-mobile);
+  max-width: 73.2rem;
+}
+
+.catalog-hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.catalog-hero p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 2.4rem;
+}
+
+/* ==========================================================================
+   2. Search & Sort Controls
+   ========================================================================== */
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  padding: 0 var(--gutter-desktop);
+  margin-top: 12rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  padding: 1.2rem 2.4rem;
+  border: 0.1rem solid var(--color-muted);
+  height: 4.4rem;
+  flex: 1;
+  max-width: 107rem;
+  width: 100%;
+  min-width: 0;
+  gap: 1.2rem;
+  cursor: text;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.search-box input::placeholder {
+  color: var(--color-muted);
+}
+
+.icon-search {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.sort-box {
+  width: 33rem;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.sort-box.custom-dropdown {
+  background: var(--color-bg);
+}
+
+.sort-box .dropdown-selected {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 1.2rem 2.4rem;
+  border: 0.1rem solid var(--color-muted);
+  height: 4.4rem;
+  background: var(--color-bg);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.sort-box .dropdown-selected:hover,
+.sort-box .dropdown-selected:focus-visible,
+.sort-box.custom-dropdown.open .dropdown-selected {
+  border-color: var(--color-ink);
+  outline: none;
+}
+
+.sort-box .dropdown-selected span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sort-box .icon-arrow {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sort-box.custom-dropdown.open .icon-arrow {
+  transform: rotate(180deg);
+}
+
+.sort-box .dropdown-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--color-bg);
+  border: 0.1rem solid var(--color-muted);
+  border-top: none;
+  z-index: 200;
+  flex-direction: column;
+}
+
+.sort-box.custom-dropdown.open .dropdown-list {
+  display: flex;
+}
+
+.sort-box .dropdown-item {
+  width: 100%;
+  padding: 1.2rem 2.4rem;
+  border: none;
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sort-box .dropdown-item:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-blue);
+}
+
+.sort-box .dropdown-item.active {
+  display: none;
+}
+
+/* ==========================================================================
+   3. Divider & Catalog List
+   ========================================================================== */
+.catalog-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3.5rem auto;
+  width: 0.5rem;
+  height: 5rem;
+}
+
+.cd-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-ink);
+}
+
+.cd-line {
+  width: 0.1rem;
+  height: 4rem;
+  background-color: var(--color-border);
+}
+
+.catalog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5.2rem;
+  padding: 0 var(--gutter-desktop);
+  margin-bottom: 12rem;
+}
+
+.catalog-empty {
+  padding: 4.8rem 2.4rem;
+  text-align: center;
+  border: 0.1rem solid var(--color-border);
+  font-size: 1.4rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5.2rem 6.4rem;
+  gap: 6rem;
+  border: 0.1rem solid var(--color-border);
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: var(--color-bg);
+  cursor: pointer;
+}
+
+.cat-item:hover {
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 0 0.1rem var(--color-accent-blue);
+}
+
+.cat-img-box {
+  width: 18rem;
+  height: 18rem;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cat-img-box img,
+.cat-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cat-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  flex: 1;
+  min-width: 0;
+  max-width: 53.2rem;
+  min-height: 18rem;
+}
+
+.cat-badge-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-bg);
+  padding: 0 2rem;
+}
+
+.cat-exclusive {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.cat-exclusive img {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.cat-exclusive span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cat-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.cat-text-group h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+}
+
+.cat-text-group p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+.cat-price-group {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+}
+
+.cat-price {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+}
+
+.price-val {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  color: var(--color-ink);
+}
+
+.price-vol {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--color-muted);
+}
+
+.cat-mineral {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--color-accent-blue);
+  padding: 1.2rem 2rem;
+  background: var(--color-accent-soft);
+  text-transform: uppercase;
+}
+
+.cat-actions,
+.cat-actions-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4rem;
+  min-height: 18rem;
+  flex-shrink: 0;
+}
+
+.cat-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.cat-feat {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+
+.feat-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  background-color: var(--color-ink);
+}
+
+.cat-btns {
+  display: flex;
+  gap: 2.8rem;
+  align-items: center;
+}
+
+.cat-btn-more {
+  min-width: 13.1rem;
+}
+
+.cat-btn-cart {
+  min-width: 16rem;
+  gap: 1.2rem;
+}
+
+img.cat-cart-icon {
+  width: 2.1rem;
+  height: 1.7rem;
+  object-fit: contain;
+  filter: invert(1);
+  transition: filter 0.4s ease;
+}
+
+.cat-btn-cart:hover img.cat-cart-icon {
+  filter: brightness(0);
+}
+
+.cat-btn-cart.is-added {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.cat-btn-cart.is-added::before {
+  display: none;
+}
+
+/* ==========================================================================
+   4. Club Promo Block
+   ========================================================================== */
+.catalog-promo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-bg-alt);
+  width: 100%;
+  min-height: 75.3rem;
+  padding-top: 12rem;
+}
+
+.promo-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.8rem;
+  width: 100%;
+  max-width: 73.2rem;
+  padding: 0 var(--gutter-mobile);
+}
+
+.promo-content h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 3.2rem;
+  line-height: 3.9rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.promo-content p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.promo-btn {
+  min-width: 25.7rem;
+  justify-content: center;
+}
+
+.promo-btn img {
+  width: 1.2rem;
+  height: 2.4rem;
+}
+
+.promo-banner {
+  margin-top: 12rem;
+  width: 100%;
+  height: 30rem;
+  background: linear-gradient(180deg, rgba(10, 20, 69, 0) 0%, rgba(10, 20, 69, 0.24) 100%),
+    url('../img/banner-science.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.catalog-spacer {
+  width: 100%;
+  height: 12rem;
+  background-color: var(--color-bg);
+}
+
+/* ==========================================================================
+   5. Club Modal (#clubModal)
+   ========================================================================== */
+.modal-content {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(70.2rem, calc(100% - 3.2rem));
+  max-height: calc(100vh - 3.2rem);
+  max-height: calc(100dvh - 3.2rem);
+  overflow-y: auto;
+  background: var(--color-bg);
+  background-color: #ffffff;
+  border: 0.1rem solid var(--color-border);
+  transform: translateY(2rem) scale(0.98);
+  transition: transform 0.4s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  position: relative;
+  width: 100%;
+  height: 28rem;
+  flex-shrink: 0;
+  background: url('../img/modal-club-bg.webp') center / cover no-repeat;
+}
+
+.modal-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 17.2rem;
+  pointer-events: none;
+}
+
+.modal-header .modal-close-btn {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  color: var(--color-bg);
+  z-index: 2;
+}
+
+.modal-body {
+  width: 100%;
+  padding: 6rem 6.3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  margin-bottom: 4.8rem;
+}
+
+.modal-text-block h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.modal-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.bullet-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  background-color: var(--color-ink);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border: 0.1rem solid var(--color-muted);
+  padding: 1.2rem 2.4rem;
+  background: var(--color-bg);
+  transition: border-color 0.3s ease;
+}
+
+.input-box:focus-within {
+  border-color: var(--color-ink);
+}
+
+.input-box:has(.is-invalid) {
+  border-color: var(--color-error);
+}
+
+.club-error {
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-error);
+}
+
+.club-error:empty {
+  display: none;
+}
+
+.form-row .input-box {
+  height: 4.4rem;
+}
+
+.textarea-box {
+  width: 100%;
+  height: 15.2rem;
+  align-items: flex-start;
+}
+
+.input-box img {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.input-box input,
+.input-box textarea {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  width: 100%;
+  resize: none;
+  text-align: left;
+}
+
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+  color: var(--color-muted);
+  text-align: left;
+}
+
+.modal-submit {
+  width: 100%;
+  height: 4.4rem;
+}
+
+.modal-submit img {
+  width: 1.2rem;
+  height: 2.4rem;
+}
+
+.club-success-view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.club-success-view.active {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.club-success-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.2rem 2.4rem;
+  gap: 1.2rem;
+  width: 100%;
+  min-height: 4.4rem;
+  background: var(--color-accent-soft);
+  text-align: center;
+}
+
+.club-success-banner img {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.club-success-banner span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  text-transform: uppercase;
+  color: var(--color-accent-blue);
+}
+
+/* ==========================================================================
+   6. Product Details Modal (#productModal)
+   ========================================================================== */
+.prod-modal-content {
+  flex-direction: row;
+  max-width: 130.9rem;
+  width: calc(100% - 3.2rem);
+  max-height: calc(100vh - 3.2rem);
+  max-height: calc(100dvh - 3.2rem);
+  overflow-y: auto;
+  height: auto;
+  min-height: 74.4rem;
+  display: flex;
+  padding: 7.2rem;
+  gap: 11.3rem;
+}
+
+.prod-modal-content .modal-close-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2.4rem;
+}
+
+.prod-modal-left {
+  width: 52rem;
+  height: 60rem;
+  background: transparent;
+  padding: 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.prod-modal-left .prod-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.prod-modal-right {
+  width: 100%;
+  max-width: 53.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  margin-bottom: 3.6rem;
+}
+
+.pm-avail-badge {
+  min-width: 0;
+}
+
+.pm-header h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.pm-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.7rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.pm-desc,
+.pm-header p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.pm-features-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 1.6rem;
+}
+
+.pm-price-group {
+  margin: 0 0 4.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.4rem;
+}
+
+.pm-features-grid {
+  display: flex;
+  gap: 6rem;
+  margin-bottom: auto;
+  padding-bottom: 4.4rem;
+}
+
+.pm-feat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: 19rem;
+}
+
+.pm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.pm-quantity {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+.pm-quantity > span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.7rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.pm-qty-selector {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.pm-qty-selector span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 2.4rem;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  min-width: 3.2rem;
+  display: inline-block;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-cart-btn {
+  width: 100%;
+  height: 4.4rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .catalog-controls {
+    padding: 0 var(--gutter-tablet);
+    margin-top: 6.4rem;
+    gap: 2rem;
+  }
+
+  .catalog-list {
+    padding: 0 var(--gutter-tablet);
+    margin-bottom: 8rem;
+    gap: 3.6rem;
+  }
+
+  .cat-item {
+    padding: 3.6rem;
+    gap: 3.6rem;
+  }
+
+  .prod-modal-content {
+    padding: 4rem;
+    gap: 4.8rem;
+    min-height: 0;
+  }
+
+  .prod-modal-left {
+    width: 36rem;
+    height: 42rem;
+  }
+
+  .pm-features-grid {
+    gap: 3.2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .cat-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3.6rem 2.8rem;
+    gap: 2.8rem;
+  }
+
+  .cat-img-box {
+    width: 16rem;
+    height: 16rem;
+    margin: 0 auto;
+  }
+
+  .cat-info {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+  }
+
+  .cat-actions,
+  .cat-actions-group {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .prod-modal-content {
+    flex-direction: column;
+    padding: 3.2rem 2.4rem;
+    gap: 3.2rem;
+    max-height: calc(100vh - 3.2rem);
+    max-height: calc(100dvh - 3.2rem);
+    overflow-y: auto;
+  }
+
+  .prod-modal-left {
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    aspect-ratio: 52 / 60;
+    margin: 0 auto;
+  }
+
+  .prod-modal-right {
+    max-width: 100%;
+  }
+
+  .pm-features-grid {
+    flex-wrap: wrap;
+    gap: 2.4rem;
+    padding-bottom: 2.8rem;
+  }
+
+  .pm-feat-col {
+    width: auto;
+    min-width: 16rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-hero {
+    margin-top: 2.4rem;
+    gap: 2.4rem;
+  }
+
+  .catalog-hero h1,
+  .promo-content h2 {
+    font-size: 2.4rem;
+    line-height: 3rem;
+  }
+
+  .catalog-controls {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 var(--gutter-mobile);
+    margin-top: 4rem;
+    gap: 1.6rem;
+  }
+
+  .sort-box {
+    width: 100%;
+  }
+
+  .catalog-list {
+    padding: 0 var(--gutter-mobile);
+    margin-bottom: 6.4rem;
+    gap: 2.8rem;
+  }
+
+  .cat-item {
+    padding: 3.2rem 2rem 2.4rem;
+  }
+
+  .cat-btns {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 1.2rem;
+  }
+
+  .cat-btn-more,
+  .cat-btn-cart {
+    flex: 1 1 14rem;
+    width: 100%;
+  }
+
+  .catalog-promo {
+    min-height: 0;
+    padding-top: 6.4rem;
+  }
+
+  .promo-content {
+    gap: 3.2rem;
+  }
+
+  .promo-banner {
+    margin-top: 5.6rem;
+    height: 20rem;
+  }
+
+  .catalog-spacer {
+    height: 6.4rem;
+  }
+
+  .modal-header {
+    height: 18rem;
+  }
+
+  .modal-logo {
+    width: 12rem;
+  }
+
+  .modal-body {
+    padding: 3.2rem 2rem;
+  }
+
+  .modal-text-block {
+    margin-bottom: 3.2rem;
+    gap: 2rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}

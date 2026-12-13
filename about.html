@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
+  <title data-i18n-title="title_about">SUON — О бренде</title>
+  <meta name="description" content="Философия и история бренда SUON: высокогорный источник на высоте 2500 метров, естественный минеральный состав, возвратная стеклянная тара и углеродная нейтральность.">
+  <meta property="og:title" content="SUON — О бренде">
+  <meta property="og:description" content="Искусство быть в балансе: история создания SUON, бережное сохранение минералов и забота о природе.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+  <link rel="stylesheet" href="./assets/css/about.css">
+  <script defer src="./assets/js/data.js"></script>
+  <script defer src="./assets/js/i18n.js"></script>
+  <script defer src="./assets/js/cart.js"></script>
+  <script defer src="./assets/js/common.js"></script>
+</head>
+<body class="page-enter">
+
+  <header class="header">
+    <a href="./index.html" class="logo">
+      <img src="./assets/img/logo-suon-horizontal.svg" alt="SUON" width="174" height="44">
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="./index.html" class="nav-link" data-i18n="nav_home">ГЛАВНАЯ</a>
+      <a href="./about.html" class="nav-link active" data-i18n="nav_about">О БРЕНДЕ</a>
+      <a href="./index.html#products" class="nav-link" data-i18n="nav_products">ПРОДУКЦИЯ</a>
+      <a href="./catalog.html" class="nav-link" data-i18n="nav_catalog">КАТАЛОГ</a>
+      <a href="./index.html#benefits" class="nav-link" data-i18n="nav_benefits">ПРЕИМУЩЕСТВА</a>
+      <a href="#contacts" class="nav-link" data-i18n="nav_contacts">КОНТАКТЫ</a>
+    </nav>
+
+    <div class="actions">
+      <div class="lang-switch" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+        <span class="current-lang">RU</span>
+        <img src="./assets/img/icon-chevron-down-xs.svg" alt="" class="icon-arrow" width="8" height="4">
+        <div class="lang-dropdown">
+          <button type="button" class="lang-option dropdown-item" data-lang="ru">RU</button>
+          <button type="button" class="lang-option dropdown-item" data-lang="en">EN</button>
+          <button type="button" class="lang-option dropdown-item" data-lang="ua">UA</button>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="cart-wrapper">
+        <button type="button" class="cart-btn" id="headerCartBtn" data-i18n-aria-label="cart_title" aria-label="Корзина покупок" aria-expanded="false">
+          <img src="./assets/img/icon-cart.svg" alt="" class="icon-cart" width="21" height="17">
+          <span class="cart-badge" id="headerCartBadge"></span>
+        </button>
+
+        <div class="cart-dropdown" id="cartDropdown">
+          <div class="cart-header">
+            <div class="cart-title-row">
+              <h2 data-i18n="cart_title">Корзина покупок</h2>
+              <button type="button" class="cart-close-btn" id="cartCloseBtn" data-i18n-aria-label="co_close" aria-label="Закрыть">&times;</button>
+            </div>
+            <span class="cart-count-text">
+              <span data-i18n="cart_count_label">Товаров в корзине:</span>
+              <span id="cartCount">0</span>
+            </span>
+          </div>
+
+          <div class="cart-items-wrapper" id="cartItemsWrapper"></div>
+
+          <div class="cart-footer">
+            <div class="cf-total-row">
+              <span data-i18n="cart_total">ИТОГО:</span>
+              <span class="cf-total-price" id="cartTotalPrice">0₽</span>
+            </div>
+            <button type="button" class="btn-primary cf-checkout-btn">
+              <span data-i18n="cart_checkout">ОФОРМИТЬ ЗАКАЗ</span>
+              <img src="./assets/img/icon-chevron-right-white.svg" alt="" width="12" height="12">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="mobile-burger" aria-label="Menu" aria-expanded="false">
+        <span class="mobile-burger-line"></span>
+        <span class="mobile-burger-line"></span>
+        <span class="mobile-burger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <a href="./index.html" class="logo">
+        <img src="./assets/img/logo-suon-horizontal.svg" alt="SUON" width="174" height="44">
+      </a>
+      <button type="button" class="mobile-drawer-close" data-i18n-aria-label="co_close" aria-label="Закрыть">&times;</button>
+    </div>
+
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <a href="./index.html" class="mobile-drawer-link" data-i18n="nav_home">ГЛАВНАЯ</a>
+      <a href="./about.html" class="mobile-drawer-link active" data-i18n="nav_about">О БРЕНДЕ</a>
+      <a href="./index.html#products" class="mobile-drawer-link" data-i18n="nav_products">ПРОДУКЦИЯ</a>
+      <a href="./catalog.html" class="mobile-drawer-link" data-i18n="nav_catalog">КАТАЛОГ</a>
+      <a href="./index.html#benefits" class="mobile-drawer-link" data-i18n="nav_benefits">ПРЕИМУЩЕСТВА</a>
+      <a href="#contacts" class="mobile-drawer-link" data-i18n="nav_contacts">КОНТАКТЫ</a>
+    </nav>
+
+    <div class="mobile-drawer-langs">
+      <button type="button" class="mobile-lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="mobile-lang-btn" data-lang="en">EN</button>
+      <button type="button" class="mobile-lang-btn" data-lang="ua">UA</button>
+    </div>
+
+    <div class="mobile-drawer-actions">
+      <a href="./catalog.html" class="btn-primary" data-i18n="about_phil_cta">СМОТРЕТЬ ПРОДУКЦИЮ</a>
+      <a href="#contacts" class="btn-outline" data-i18n="about_phil_cta_contacts">КОНТАКТЫ</a>
+    </div>
+  </aside>
+
+  <main class="about-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./index.html" class="bc-link" data-i18n="cat_bc_home">ГЛАВНАЯ</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-current" data-i18n="nav_about">О БРЕНДЕ</span>
+    </nav>
+
+    <div class="about-hero-image">
+      <img src="./assets/img/banner-about.webp" alt="О бренде SUON" data-i18n-alt="about_hero_alt">
+    </div>
+
+    <section class="philosophy" id="philosophy">
+      <div class="philosophy-header">
+        <div class="philosophy-badge">
+          <img src="./assets/img/icon-drop-blue.svg" alt="" width="24" height="24">
+          <span data-i18n="about_phil_badge">Философия SUON</span>
+        </div>
+
+        <h1 class="philosophy-title philosophy-title--wide" data-i18n="about_page_h1">ФИЛОСОФИЯ И ИСТОРИЯ SUON</h1>
+        <h2 class="philosophy-subtitle" data-i18n="about_phil_title_1">Искусство быть в балансе</h2>
+        <p class="philosophy-text" data-i18n="about_phil_p1">SUON — это больше, чем просто вода. Это воплощение абсолютной чистоты и первозданной энергии природы, созданное для тех, кто не идёт на компромиссы в вопросах качества жизни. Наша история началась с поиска идеального источника — места, где природа веками создавала воду с безупречной структурой. Каждая капля SUON рождается в экологически чистых условиях, проходя долгий путь естественной фильтрации через глубокие слои горных пород.</p>
+      </div>
+
+      <div class="philosophy-grid">
+        <h2 class="philosophy-title philosophy-title--wide" data-i18n="about_phil_sub">Природное совершенство в каждом глотке</h2>
+        <p class="philosophy-text" data-i18n-html="about_phil_p2">Главная ценность SUON — это её уникальный, идеально сбалансированный минеральный состав. Мы не вмешиваемся в природные процессы, а лишь бережно сохраняем то, что было создано самой землёй. Наша вода обогащена естественными электролитами и минералами, которые мягко восстанавливают внутреннюю гармонию и наполняют тело жизненными силами.<br><br>Мы верим, что исключительное содержание требует безупречной формы. Лаконичный дизайн стеклянных бутылок SUON отражает наше стремление к совершенству и уважение к окружающей среде.</p>
+      </div>
+
+      <div class="philosophy-cta">
+        <a href="./catalog.html" class="btn-primary">
+          <span data-i18n="about_phil_cta">СМОТРЕТЬ ПРОДУКЦИЮ</span>
+          <img src="./assets/img/icon-chevron-right-white.svg" alt="" width="12" height="12">
+        </a>
+
+        <a href="#contacts" class="btn-outline">
+          <span data-i18n="about_phil_cta_contacts">КОНТАКТЫ</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="ecology">
+      <div class="ecology-top">
+        <div class="badge-white">
+          <img src="./assets/img/icon-leaf-2.svg" alt="" width="24" height="24">
+          <span data-i18n="ecology_tag">ЭКОЛОГИЧНОСТЬ</span>
+        </div>
+        <h2 data-i18n="ecology_title">ЗАБОТА О ПЛАНЕТЕ</h2>
+        <p data-i18n="ecology_subtitle">МЫ НЕ ТОЛЬКО СОЗДАЁМ ЧИСТУЮ ВОДУ, НО И ЗАБОТИМСЯ ОБ ЭКОЛОГИИ ДЛЯ БУДУЩИХ ПОКОЛЕНИЙ</p>
+      </div>
+
+      <div class="ecology-grid">
+        <div class="ecology-item">
+          <div class="benefit-title">
+            <div class="icon-square"><div></div></div>
+            <h3 data-i18n="ecology_1_title">ВОЗВРАТНАЯ УПАКОВКА</h3>
+          </div>
+          <p data-i18n="ecology_1_desc">Стеклянные бутылки можно вернуть для повторного использования, сокращая количество отходов на 95%.</p>
+        </div>
+
+        <div class="stat-line" aria-hidden="true"></div>
+
+        <div class="ecology-item">
+          <div class="benefit-title">
+            <div class="icon-square"><div></div></div>
+            <h3 data-i18n="ecology_2_title">ЗАЩИТА ИСТОЧНИКА</h3>
+          </div>
+          <p data-i18n="ecology_2_desc">Мы инвестируем в охрану водосборных площадей и поддерживаем экосистему вокруг наших источников.</p>
+        </div>
+
+        <div class="stat-line" aria-hidden="true"></div>
+
+        <div class="ecology-item ecology-item-wide">
+          <div class="benefit-title">
+            <div class="icon-square"><div></div></div>
+            <h3 data-i18n="ecology_3_title">УГЛЕРОДНАЯ НЕЙТРАЛЬНОСТЬ</h3>
+          </div>
+          <p data-i18n="ecology_3_desc">Наше производство работает на возобновляемой энергии, компенсируя 100% углеродного следа.</p>
+        </div>
+      </div>
+
+      <div class="ecology-banner"></div>
+    </section>
+
+    <div class="about-spacer"></div>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="footer-top">
+      <div class="footer-col-main">
+        <a href="./index.html" class="footer-logo">
+          <img src="./assets/img/logo-suon-horizontal.svg" alt="SUON" width="87" height="22">
+        </a>
+        <p class="footer-desc" data-i18n="footer_desc">Премиальная функциональная вода из артезианских источников. Чистота, которая вдохновляет на активную жизнь.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="./assets/img/icon-instagram.svg" alt="" width="24" height="24">
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src="./assets/img/icon-facebook.svg" alt="" width="24" height="24">
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <img src="./assets/img/icon-youtube.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-navs">
+        <div class="footer-col">
+          <div class="footer-title" data-i18n="footer_nav_title">Компания</div>
+          <a href="./about.html" class="footer-link" data-i18n="nav_about">О БРЕНДЕ</a>
+          <a href="./index.html#products" class="footer-link" data-i18n="nav_products">ПРОДУКЦИЯ</a>
+          <a href="./index.html#benefits" class="footer-link" data-i18n="nav_benefits">ПРЕИМУЩЕСТВА</a>
+          <a href="./catalog.html" class="footer-link" data-i18n="nav_catalog">КАТАЛОГ</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title" data-i18n="footer_support_title">Поддержка</div>
+          <button type="button" class="footer-link" data-info-modal="delivery" data-i18n="footer_delivery">Доставка и оплата</button>
+          <button type="button" class="footer-link" data-info-modal="returns" data-i18n="footer_returns">Возврат тары</button>
+          <button type="button" class="footer-link" data-info-modal="faq" data-i18n="footer_faq">Частые вопросы</button>
+          <a href="./catalog.html#club" class="footer-link" data-i18n="footer_club">Закрытый клуб</a>
+        </div>
+
+        <div class="footer-col footer-col-contacts">
+          <div class="footer-title" data-i18n="footer_contacts_title">Контакты</div>
+          <div class="contact-item">
+            <img src="./assets/img/icon-phone.svg" alt="" width="16" height="16">
+            <span>+7 (800) 123-45-67</span>
+          </div>
+          <div class="contact-item">
+            <img src="./assets/img/icon-email.svg" alt="" width="16" height="16">
+            <span>info@suon-water.ru</span>
+          </div>
+          <div class="contact-item">
+            <img src="./assets/img/icon-place.svg" alt="" width="16" height="16">
+            <span data-i18n="footer_address">г. Москва, ул. Примерная, д. 123</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-divider"></div>
+      <div class="footer-bottom-content">
+        <div class="footer-copyright" data-i18n="footer_copy">© 2026 SUON Water Company. Все права защищены.</div>
+        <div class="footer-legal">
+          <button type="button" class="footer-link" data-info-modal="privacy" data-i18n="footer_privacy">Политика конфиденциальности</button>
+          <button type="button" class="footer-link" data-info-modal="terms" data-i18n="footer_terms">Условия использования</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coModalTitle">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h3 id="coModalTitle" data-i18n="co_title">Оформление заказа</h3>
+        <button type="button" class="modal-close-btn co-close-btn" id="coCloseBtn" data-i18n-aria-label="co_close" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div class="co-form-view" id="coFormView">
+        <p class="checkout-subtitle" data-i18n="co_subtitle">Проверьте состав заказа и укажите данные для доставки</p>
+        <div class="checkout-summary">
+          <div class="co-items-list checkout-items" id="coItemsList"></div>
+          <div class="checkout-total-row">
+            <span data-i18n="cart_total">ИТОГО:</span>
+            <span class="co-total-price checkout-total-price" id="coTotalPrice">0₽</span>
+          </div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="checkout-form-grid">
+            <div class="checkout-field">
+              <label for="coName" data-i18n="co_name">Имя и фамилия</label>
+              <input type="text" id="coName" data-i18n-placeholder="co_name_ph" placeholder="Александр Иванов" autocomplete="name">
+            </div>
+            <div class="checkout-field">
+              <label for="coPhone" data-i18n="co_phone">Телефон</label>
+              <input type="tel" id="coPhone" data-i18n-placeholder="co_phone_ph" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+            </div>
+            <div class="checkout-field checkout-field--full">
+              <label for="coEmail" data-i18n="co_email">Email</label>
+              <input type="email" id="coEmail" data-i18n-placeholder="co_email_ph" placeholder="name@example.com" autocomplete="email">
+            </div>
+            <div class="checkout-field checkout-field--full">
+              <label for="coAddress" data-i18n="co_address">Адрес доставки</label>
+              <input type="text" id="coAddress" data-i18n-placeholder="co_address_ph" placeholder="Город, улица, дом, квартира" autocomplete="street-address">
+            </div>
+          </div>
+
+          <div class="co-error form-error" id="coError" role="alert"></div>
+
+          <button type="submit" class="btn-primary checkout-submit-btn">
+            <span data-i18n="co_submit">ПОДТВЕРДИТЬ ЗАКАЗ</span>
+            <img src="./assets/img/icon-arrow-right-white.svg" alt="" width="12" height="24">
+          </button>
+        </form>
+      </div>
+
+      <div class="co-success-view checkout-success" id="coSuccessView">
+        <div class="checkout-success-badge">
+          <img src="./assets/img/icon-premium.svg" alt="" width="20" height="20">
+          <span data-i18n="badge_exclusive">ЭКСКЛЮЗИВ</span>
+        </div>
+        <h4 data-i18n="co_success_title">Заказ успешно оформлен!</h4>
+        <p data-i18n="co_success_text">Мы получили вашу заявку и уже готовим партию SUON к отправке. Подробности отправлены на ваш email.</p>
+        <div class="checkout-order-number">
+          <span data-i18n="co_order_num">Номер заказа:</span>
+          <span id="coOrderNum">#SUON-0000</span>
+        </div>
+        <button type="button" class="btn-primary" id="coDoneCloseBtn" data-i18n="co_close">ЗАКРЫТЬ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal">
+      <div class="info-modal-header">
+        <h3 class="info-modal-title" id="infoModalTitle">SUON</h3>
+        <button type="button" class="modal-close-btn info-modal-close" id="infoModalClose" data-i18n-aria-label="co_close" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+</body>
+</html>

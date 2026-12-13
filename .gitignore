@@ -1,0 +1,22 @@
+# OS & thumbnails
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, temp & local environments
+*.log
+*.tmp
+tmp/
+temp/
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
