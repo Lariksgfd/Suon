@@ -1068,8 +1068,9 @@ img.cat-cart-icon {
 
 @media (max-width: 768px) {
   .catalog-hero {
-    margin-top: 2.4rem;
-    gap: 2.4rem;
+    padding: 0 var(--gutter-mobile);
+    margin-top: 1.6rem;
+    gap: 1.4rem;
   }
 
   .catalog-hero h1,
@@ -1082,8 +1083,8 @@ img.cat-cart-icon {
     flex-direction: column;
     align-items: stretch;
     padding: 0 var(--gutter-mobile);
-    margin-top: 4rem;
-    gap: 1.6rem;
+    margin-top: 2.8rem;
+    gap: 1.2rem;
   }
 
   .sort-box {
@@ -1092,12 +1093,29 @@ img.cat-cart-icon {
 
   .catalog-list {
     padding: 0 var(--gutter-mobile);
-    margin-bottom: 6.4rem;
-    gap: 2.8rem;
+    margin-top: 2.4rem;
+    margin-bottom: 5.6rem;
+    gap: 2rem;
   }
 
   .cat-item {
-    padding: 3.2rem 2rem 2.4rem;
+    padding: 2.4rem 1.8rem;
+    gap: 1.8rem;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .cat-img-box {
+    width: 15rem;
+    height: 15rem;
+    background-color: #f4f6f9;
+    padding: 1.2rem;
+  }
+
+  .cat-desc {
+    font-size: 1.3rem;
+    line-height: 1.55;
+    text-transform: none;
   }
 
   .cat-price-group {
@@ -1106,6 +1124,9 @@ img.cat-cart-icon {
   }
 
   .cat-mineral {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    padding: 0.6rem 1rem;
     white-space: normal;
     overflow: visible;
     text-overflow: clip;
@@ -1121,6 +1142,8 @@ img.cat-cart-icon {
   .cat-btn-cart {
     flex: 1 1 14rem;
     width: 100%;
+    height: 4.4rem;
+    font-size: 1.15rem;
   }
 
   .catalog-promo {

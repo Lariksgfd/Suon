@@ -1,19 +1,104 @@
 (function (global) {
   'use strict';
 
-  /* --- Video Smooth Fade-In Over Poster --- */
+  /* --- Video Lazy Load, Mobile Variant & Visibility Playback --- */
   function setupVideos() {
     var videos = document.querySelectorAll('.hero-video, .try-video, .try-it-vid');
-    videos.forEach(function (video) {
+    if (videos.length === 0) return;
+
+    var prefersReduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = !!(global.navigator && global.navigator.connection && global.navigator.connection.saveData);
+    if (prefersReduced || saveData) return;
+
+    var isMobile = global.matchMedia ? global.matchMedia('(max-width: 768px)').matches : global.innerWidth <= 768;
+    var hasObserver = 'IntersectionObserver' in global;
+
+    function loadVideoSource(video) {
+      if (video.dataset.suonLoaded === '1') return;
+
+      var src = isMobile
+        ? (video.dataset.srcMobile || video.dataset.srcDesktop)
+        : (video.dataset.srcDesktop || video.dataset.srcMobile);
+      if (!src) return;
+
       function markReady() {
         video.classList.add('is-ready');
       }
+
+      video.dataset.suonLoaded = '1';
+      video.muted = true;
+      video.playsInline = true;
 
       if (video.readyState >= 2) {
         markReady();
       } else {
         video.addEventListener('canplay', markReady, { once: true });
         video.addEventListener('loadeddata', markReady, { once: true });
+      }
+
+      video.src = src;
+      video.load();
+    }
+
+    function safePlay(video) {
+      var p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {});
+      }
+    }
+
+    videos.forEach(function (video) {
+      if (video.dataset.eager === 'true') {
+        loadVideoSource(video);
+        safePlay(video);
+      }
+    });
+
+    if (hasObserver) {
+      var videoObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var video = entry.target;
+            if (entry.isIntersecting) {
+              video.dataset.suonInView = '1';
+              loadVideoSource(video);
+              if (!document.hidden) {
+                safePlay(video);
+              }
+            } else {
+              video.dataset.suonInView = '0';
+              if (!video.paused) {
+                video.pause();
+              }
+            }
+          });
+        },
+        { rootMargin: '250px 0px', threshold: 0.01 }
+      );
+
+      videos.forEach(function (video) {
+        videoObserver.observe(video);
+      });
+    } else {
+      videos.forEach(function (video) {
+        loadVideoSource(video);
+        safePlay(video);
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        videos.forEach(function (video) {
+          if (!video.paused) {
+            video.pause();
+          }
+        });
+      } else {
+        videos.forEach(function (video) {
+          if (video.dataset.suonInView === '1' || (video.dataset.eager === 'true' && !hasObserver)) {
+            safePlay(video);
+          }
+        });
       }
     });
   }

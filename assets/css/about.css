@@ -345,12 +345,27 @@
   }
 
   .about-hero-banner {
-    min-height: 20rem;
+    min-height: 16rem;
+  }
+
+  .about-hero-image {
+    height: 16rem;
+  }
+
+  .about-hero-image img {
+    height: 100%;
+    object-fit: cover;
   }
 
   .philosophy {
-    padding: 4.8rem var(--gutter-mobile);
-    gap: 4.8rem;
+    padding: 4.4rem var(--gutter-mobile);
+    gap: 3.2rem;
+  }
+
+  .philosophy p {
+    font-size: 1.35rem;
+    line-height: 1.6;
+    text-transform: none;
   }
 
   .philosophy-title,
@@ -377,13 +392,32 @@
   }
 
   .ecology {
-    padding: 6.4rem var(--gutter-mobile) 0;
+    background-color: #f4f6f9;
+    padding: 5.6rem var(--gutter-mobile) 0;
+  }
+
+  .ecology-grid {
+    margin-top: 3.2rem;
+    gap: 1.4rem;
+  }
+
+  .ecology-grid .stat-line {
+    display: none;
+  }
+
+  .ecology-item,
+  .ecology-item-wide {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    padding: 2rem;
+    gap: 1rem;
   }
 
   .ecology-banner {
-    width: calc(100% + 3.2rem);
-    margin: 4.8rem -1.6rem 0;
-    height: 18rem;
+    width: calc(100% + var(--gutter-mobile) * 2);
+    margin: 4rem calc(var(--gutter-mobile) * -1) 0;
+    height: 16rem;
   }
 
   .about-spacer {

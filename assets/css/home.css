@@ -1430,13 +1430,15 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 48rem;
-    padding: 6.4rem var(--gutter-mobile);
+    min-height: calc(100svh - 6rem);
+    max-height: 76rem;
+    padding: 4.8rem var(--gutter-mobile) 6.4rem;
+    contain: paint;
   }
 
   .hero-content {
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.4rem;
     width: 100%;
   }
 
@@ -1446,14 +1448,25 @@
 
   .hero-logo {
     order: -1;
-    width: min(22rem, 56vw);
-    margin-bottom: 1.2rem;
+    width: min(17rem, 46vw);
+    margin-bottom: 2.2rem;
   }
 
   .hero-btn,
   .hero-cta,
   .hero-side-btn {
     width: min(26rem, 100%);
+    height: 4.8rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    background-color: rgba(4, 21, 42, 0.32);
+  }
+
+  .scroll-down-btn {
+    bottom: 1.6rem;
+    transform: translateX(-50%);
+    width: 3.6rem;
+    height: 3.6rem;
   }
 
   .about,
@@ -1463,19 +1476,29 @@
   .products,
   .science,
   .reviews {
-    padding: 6.4rem var(--gutter-mobile);
+    padding: 5.6rem var(--gutter-mobile);
   }
 
   .statistics,
   .ecology {
-    padding: 6.4rem var(--gutter-mobile) 0;
+    padding: 5.6rem var(--gutter-mobile) 0;
   }
 
-  .stats-banner,
-  .ecology-banner {
-    width: calc(100% + 3.2rem);
-    margin: 4.8rem -1.6rem 0;
-    height: 18rem;
+  .benefits,
+  .statistics,
+  .ecology,
+  .reviews {
+    background-color: #f4f6f9;
+  }
+
+  .products,
+  .science,
+  .try-it {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .reviews {
+    overflow-x: clip;
   }
 
   .about-content h2,
@@ -1487,55 +1510,302 @@
   .ecology-top h2,
   .reviews-header h2,
   .try-it-content h2 {
-    font-size: 2.4rem;
-    line-height: 3rem;
+    font-size: 2.2rem;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
   }
 
-  .stat-value,
-  .stats-big {
-    font-size: 3.6rem;
-    line-height: 4.4rem;
+  .about-content p,
+  .benefits-top p,
+  .benefit-item p,
+  .origin-content p,
+  .products-top p,
+  .science-content p,
+  .ecology-item p,
+  .try-it-content p {
+    font-size: 1.35rem;
+    line-height: 1.6;
+    text-transform: none;
+    color: #555555;
+  }
+
+  .stats-top p,
+  .ecology-top p,
+  .reviews-header p {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .about-content,
+  .origin-content,
+  .try-it-content,
+  .science-content {
+    gap: 1.8rem;
+  }
+
+  .benefits-top,
+  .stats-top,
+  .products-top,
+  .ecology-top,
+  .reviews-header {
+    gap: 1.4rem;
+  }
+
+  .about-container,
+  .origin,
+  .try-it,
+  .science-grid {
+    gap: 3.2rem;
+  }
+
+  .about-actions,
+  .origin-actions,
+  .try-it-actions,
+  .btn-science {
+    margin-top: 0.8rem;
+  }
+
+  .about-image,
+  .origin-image {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-image .img-main,
+  .origin-image .img-main {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .try-it-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .try-it-image .video-wrapper {
+    contain: paint;
+  }
+
+  .try-it-vid {
+    transform: none;
+    object-position: center;
+  }
+
+  .try-it-logo {
+    width: 12rem;
+  }
+
+  .stats-banner,
+  .ecology-banner {
+    width: calc(100% + var(--gutter-mobile) * 2);
+    margin: 4rem calc(var(--gutter-mobile) * -1) 0;
+    height: 16rem;
+  }
+
+  .benefits-grid {
+    margin-top: 3.2rem;
+    gap: 1.4rem;
+  }
+
+  .benefits-col {
+    gap: 1.4rem;
+  }
+
+  .benefits-line {
+    display: none;
+  }
+
+  .benefit-item {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    padding: 2rem;
+    gap: 1rem;
+  }
+
+  .benefit-title h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .stats-grid,
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.2rem;
+    margin-top: 3.2rem;
+    width: 100%;
+  }
+
+  .stat-item {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    padding: 2rem 1.4rem;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  .stat-value {
+    font-size: 2.6rem;
+    line-height: 1.15;
+  }
+
+  .stat-label {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .products-grid {
+    margin-top: 3.2rem;
+    gap: 2.4rem;
+  }
+
+  .product-col {
+    max-width: 100%;
+    gap: 1.6rem;
+  }
+
+  .product-img-wrap .product-img {
+    aspect-ratio: 4 / 3;
   }
 
   .certs-row {
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.2rem;
+    width: 100%;
   }
 
   .cert-box,
   .cert-box-wide {
     width: 100%;
+    padding: 1.6rem 1.4rem;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    border-width: 1px;
+  }
+
+  .cert-title {
+    font-size: 1.6rem;
+    line-height: 1.2;
   }
 
   .cert-desc {
+    font-size: 1.05rem;
+    line-height: 1.35;
     white-space: normal;
+  }
+
+  .science-stats {
+    gap: 2rem;
+  }
+
+  .stats-big {
+    font-size: 2.8rem;
+    line-height: 1.2;
+  }
+
+  .blue-box-wrapper {
+    max-width: 100%;
   }
 
   .blue-box {
-    flex-direction: column;
-    padding: 2.8rem 2.4rem;
-    gap: 2.8rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.4rem;
+    padding: 2.4rem 1.8rem;
   }
 
   .blue-box-col {
-    gap: 2.8rem;
+    display: contents;
+  }
+
+  .blue-stat {
+    gap: 0.6rem;
+  }
+
+  .blue-val {
+    font-size: 2.2rem;
+    line-height: 1.2;
   }
 
   .blue-lbl {
+    font-size: 1.05rem;
+    line-height: 1.35;
     white-space: normal;
   }
 
-  .reviews-cards {
-    grid-template-columns: 1fr;
+  .ecology-grid {
+    margin-top: 3.2rem;
+    gap: 1.4rem;
+  }
+
+  .ecology-grid .stat-line {
+    display: none;
+  }
+
+  .ecology-item,
+  .ecology-item-wide {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    padding: 2rem;
+    gap: 1rem;
+  }
+
+  .ecology-item .benefit-title h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .reviews-container {
     gap: 3.2rem;
   }
 
-  .stats-grid,
-  .stats-row {
-    grid-template-columns: 1fr;
-    gap: 2.8rem;
+  .reviews-cards {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.4rem;
+    padding: 0.4rem var(--gutter-mobile) 1.2rem;
+    margin: 0 calc(var(--gutter-mobile) * -1);
+    width: calc(100% + var(--gutter-mobile) * 2);
+    scrollbar-width: none;
+  }
+
+  .reviews-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-card {
+    flex: 0 0 82%;
+    max-width: 31rem;
+    width: 82%;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    padding: 2.2rem 2rem;
+    gap: 1.6rem;
+    min-height: 21rem;
+  }
+
+  .review-text {
+    font-size: 1.3rem;
+    line-height: 1.55;
   }
 
   .about-actions,
+  .origin-actions,
   .try-it-actions {
     width: 100%;
     gap: 1.6rem;
