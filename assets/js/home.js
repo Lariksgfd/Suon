@@ -153,7 +153,7 @@
     if (reviews.length > 0) {
       if (!prefersReduced && reviewsContainer) {
         reviews.forEach(function (card) {
-          card.classList.add('reveal-ready');
+          card.classList.add('review-pending');
         });
         void reviewsContainer.offsetHeight;
 

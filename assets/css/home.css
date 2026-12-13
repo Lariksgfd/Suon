@@ -1035,10 +1035,10 @@
   transform: translateY(0);
 }
 
-.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-text,
-.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-name,
-.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-title,
-.review-card.reveal-ready:not(.animate-in):not(.is-visible) .review-quote {
+.review-card.review-pending:not(.animate-in):not(.is-visible) .review-text,
+.review-card.review-pending:not(.animate-in):not(.is-visible) .review-name,
+.review-card.review-pending:not(.animate-in):not(.is-visible) .review-title,
+.review-card.review-pending:not(.animate-in):not(.is-visible) .review-quote {
   opacity: 0;
   transform: translateY(-1.8rem);
   transition: none;
