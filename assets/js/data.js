@@ -437,6 +437,8 @@
       cart_total: 'ИТОГО:',
       cart_checkout: 'ОФОРМИТЬ ЗАКАЗ',
       cart_delete_alt: 'Удалить',
+      toast_added: 'Добавлено в корзину',
+      toast_open_cart: 'Корзина',
 
       co_title: 'Оформление заказа',
       co_subtitle: 'Проверьте состав заказа и укажите данные для доставки',
@@ -635,6 +637,8 @@
       cart_total: 'TOTAL:',
       cart_checkout: 'CHECKOUT',
       cart_delete_alt: 'Remove',
+      toast_added: 'Added to cart',
+      toast_open_cart: 'Open cart',
 
       co_title: 'Checkout',
       co_subtitle: 'Review your order and enter your delivery details',
@@ -833,6 +837,8 @@
       cart_total: 'РАЗОМ:',
       cart_checkout: 'ОФОРМИТИ ЗАМОВЛЕННЯ',
       cart_delete_alt: 'Видалити',
+      toast_added: 'Додано в кошик',
+      toast_open_cart: 'Кошик',
 
       co_title: 'Оформлення замовлення',
       co_subtitle: 'Перевірте склад замовлення та вкажіть дані для доставки',

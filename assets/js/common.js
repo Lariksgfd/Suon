@@ -194,6 +194,19 @@
     }
   }
 
+  /* --- Sticky Header Scroll State --- */
+  function setupStickyHeader() {
+    var header = document.querySelector('.header');
+    if (!header) return;
+
+    function syncHeaderScroll() {
+      header.classList.toggle('is-scrolled', global.scrollY > 12);
+    }
+
+    syncHeaderScroll();
+    global.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  }
+
   /* --- Smooth Anchor Scroll --- */
   function setupSmoothAnchors() {
     document.addEventListener('click', function (e) {
@@ -216,6 +229,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    setupStickyHeader();
     setupMobileDrawer();
     setupInfoModal();
     setupScrollReveal();

@@ -481,6 +481,22 @@
   }
 
   /* --- Catalog Event Wiring & Deep Link --- */
+  function swapButtonLabel(cartBtn, nextText, isAddedState) {
+    if (!cartBtn) return;
+    var labelEl = cartBtn.querySelector('.cat-btn-cart-label');
+    if (!labelEl) return;
+
+    clearTimeout(cartBtn._swapTimer);
+    labelEl.classList.add('is-fading');
+
+    cartBtn._swapTimer = setTimeout(function () {
+      labelEl.textContent = nextText;
+      cartBtn.classList.toggle('is-added', Boolean(isAddedState));
+      void labelEl.offsetWidth;
+      labelEl.classList.remove('is-fading');
+    }, 180);
+  }
+
   function setupCatalogInteractions() {
     var listEl = document.getElementById('catalogList');
     var searchInput = document.getElementById('searchInput');
@@ -595,16 +611,12 @@
           var addId = cartBtn.getAttribute('data-product-id');
           if (addId && SUON.cart) {
             SUON.cart.add(addId, 1);
-            var labelEl = cartBtn.querySelector('.cat-btn-cart-label');
-            if (labelEl) {
-              labelEl.textContent = t('cat_added');
-              cartBtn.classList.add('is-added');
-              clearTimeout(cartBtn._addedTimer);
-              cartBtn._addedTimer = setTimeout(function () {
-                labelEl.textContent = t('cat_btn_cart');
-                cartBtn.classList.remove('is-added');
-              }, 1400);
-            }
+            clearTimeout(cartBtn._addedTimer);
+            clearTimeout(cartBtn._swapTimer);
+            swapButtonLabel(cartBtn, t('cat_added'), true);
+            cartBtn._addedTimer = setTimeout(function () {
+              swapButtonLabel(cartBtn, t('cat_btn_cart'), false);
+            }, 1600);
           }
           return;
         }

@@ -414,6 +414,21 @@
 .cat-btn-cart {
   min-width: 16rem;
   gap: 1.2rem;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.cat-btn-cart::before {
+  transition: width 0.4s ease, transform 0.4s ease, opacity 0.35s ease;
+}
+
+.cat-btn-cart-label {
+  display: inline-block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cat-btn-cart-label.is-fading {
+  opacity: 0;
+  transform: translateY(0.25rem);
 }
 
 img.cat-cart-icon {
@@ -428,14 +443,15 @@ img.cat-cart-icon {
   filter: brightness(0);
 }
 
-.cat-btn-cart.is-added {
+.cat-btn-cart.is-added,
+.cat-btn-cart.is-added:hover {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-bg);
 }
 
 .cat-btn-cart.is-added::before {
-  display: none;
+  opacity: 0;
 }
 
 /* ==========================================================================
