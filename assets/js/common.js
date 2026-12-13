@@ -209,13 +209,48 @@
 
   /* --- Smooth Anchor Scroll --- */
   function setupSmoothAnchors() {
+    function normalizePath(path) {
+      return (path || '/').replace(/\/index\.html$/i, '/');
+    }
+
+    function scrollToTargetCentered(target) {
+      var header = document.querySelector('.header');
+      var headerH = header ? header.getBoundingClientRect().height : 0;
+      var availH = global.innerHeight - headerH;
+      var rect = target.getBoundingClientRect();
+      var centerOffset = rect.height < availH ? (availH - rect.height) / 2 : 0;
+      var targetY = Math.max(0, rect.top + global.scrollY - headerH - centerOffset);
+      var prefersReduced =
+        global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      global.scrollTo({ top: targetY, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+
     document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href^="#"]');
+      var link = e.target.closest('a[href*="#"]');
       if (!link) return;
       if (link.hasAttribute('data-info-modal') || link.hasAttribute('data-open-club')) return;
 
-      var hash = link.getAttribute('href');
+      var href = link.getAttribute('href') || '';
+      var hashIndex = href.indexOf('#');
+      if (hashIndex === -1) return;
+
+      var hash = href.slice(hashIndex);
       if (!hash || hash === '#' || hash.length < 2) return;
+
+      if (hashIndex > 0) {
+        try {
+          var resolved = new URL(link.href, global.location.href);
+          if (
+            resolved.origin !== global.location.origin ||
+            normalizePath(resolved.pathname) !== normalizePath(global.location.pathname) ||
+            (resolved.search && resolved.search !== global.location.search)
+          ) {
+            return;
+          }
+        } catch (err) {
+          return;
+        }
+      }
 
       var target = document.getElementById(hash.slice(1));
       if (!target) return;
@@ -224,13 +259,14 @@
       if (typeof SUON.closeMobileDrawer === 'function') {
         SUON.closeMobileDrawer();
       }
-      var header = document.querySelector('.header');
-      var headerH = header ? header.getBoundingClientRect().height : 0;
-      var availH = global.innerHeight - headerH;
-      var rect = target.getBoundingClientRect();
-      var centerOffset = rect.height < availH ? (availH - rect.height) / 2 : 0;
-      var targetY = Math.max(0, rect.top + global.scrollY - headerH - centerOffset);
-      global.scrollTo({ top: targetY, behavior: 'smooth' });
+      if (global.history && typeof global.history.replaceState === 'function') {
+        try {
+          global.history.replaceState(null, '', hash);
+        } catch (err) {
+          // Ignore replaceState restriction on file:// origins
+        }
+      }
+      scrollToTargetCentered(target);
     });
   }
 

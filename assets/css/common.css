@@ -42,9 +42,9 @@
   --header-height: 8rem;
 }
 
-/* Desktop scaling: 1920px -> 10px, 2560px -> 13.33px (capped at 13.5px), min 8.5px */
+/* Desktop scaling: 1440x900 -> 8.5px, 1920x1080 -> 9.99px, 2560x1440 -> 11.5px */
 html {
-  font-size: clamp(8.5px, 0.520833vw, 13.5px);
+  font-size: clamp(8.5px, min(0.520833vw, 0.925vh), 11.5px);
   scroll-behavior: smooth;
 }
 
